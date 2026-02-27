@@ -1,0 +1,63 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API Pokémon",
+    "summary": "Permet de gérer des Pokémon",
+    "description": "API permettant de consulter, ajouter, modifier et supprimer des Pokémon.",
+    "contact": {
+      "name": "API Support",
+      "url": "https://www.example.com/support",
+      "email": "support@example.com"
+    },
+    "version": "1.0.1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/",
+      "description": "Serveur de développement"
+    },
+    {
+      "url": "http://api.profs.ca",
+      "description": "Serveur en ligne"
+    }
+  ],
+  "paths": {
+    "/api/pokemon": {
+      "get": {
+        "summary": "Liste des Pokémon",
+        "description": "Retourne tous les Pokémon",
+        "tags": ["Pokemon"],
+        "responses": {
+          "200": {
+            "description": "Liste retournée avec succès"
+          }
+        }
+      }
+    },
+    "/api/pokemon/{id}": {
+      "get": {
+        "summary": "Pokémon par ID",
+        "description": "Retourne un Pokémon selon son ID",
+        "tags": ["Pokemon"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pokémon trouvé"
+          },
+          "404": {
+            "description": "Pokémon non trouvé"
+          }
+        }
+      }
+    }
+  }
+}
